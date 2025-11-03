@@ -1,0 +1,71 @@
+{% extends "general_APP/general_home.html" %}
+
+{% block title %}
+    course page
+{% endblock %}
+
+{% block content %}
+    <!-- Main Course Deatil -->
+  <div class="course-details">
+    <div class="course-header">
+      <div class="course-title-status">
+        <h2>{{only_course.Title}}</h2>
+        <div class="course-image-container">
+          <img class="course-image" src="{{ only_course.image }}" alt="Course Image">
+        </div>
+        <br>
+        <p>ผู้สอน: {% if only_course.lecturer == None %} ไม่ระบุ {% else %} {{ only_course.lecturer }}{% endif %} | รหัส: {% if only_course.code == None %} ไม่ระบุ {% else %} {{ only_course.code }}{% endif %}</p>
+        <p class="status1">Status: <span class="Status2">{% if only_course.Is_open == True %} Open {% else %} Close {% endif %}</span></p> 
+      </div>
+        {% comment %} <p class="slots">40/40</p> {% endcomment %}
+      
+    </div>
+    
+    <!-- enrolled button -->
+    <form action = '{% url "enroll_button" only_course.id %}' method = "post">
+      {% csrf_token %}
+      {% if  only_course.Is_full %}
+      {% comment %} <button type = 'submit' name = 'course_id' value= "{{ only_course.course_id }}" class="btn active" >Enrolled</button> 
+      ฝากทำ  unactive button หน่อยนะ >~<
+      {% endcomment %}
+      <p> this course is full</p>
+      {% elif enroll_status %}
+      <button type = 'submit' name = 'course_id' value= "{{ only_course.course_id }}" class="enroll-button">Unenrolled</button>
+      {% else %}
+      <button type = 'submit' name = 'course_id' value= "{{ only_course.course_id }}" class="enroll-button">Enrolled</button>
+      {% endif %}
+      
+    </form>
+    
+
+
+    <!-- Course Deatil -->
+
+    <div class="course-info">
+      <h3>ข้อมูลการอบรม</h3>
+      <p>
+        {{ only_course.Info }}
+      </p>
+      <br>
+    </div>
+    {% if enroll_status %}
+    <div>
+      <h1>ข้อมูลผู้เรียน</h1>
+      <p>ชื่อ: {{ user.first_name }} {{ user.last_name }}</p>
+      <p>รหัสนักศึกษา: {{user.user_info.student_ID}} </p>
+      {% if only_course.Is_open %}
+        <p>สถานะ: ongoing</p>
+      {% else %}
+        {% if enroll.Is_pass %}
+          <p>สถานะ: ผ่าน</p>
+          <button><a href = '#'> ดาวโหลดเกียรติบัตร </a></button>
+        {% else %}
+          <p>สถานะ: ไม่ผ่าน</p>  
+        {% endif %}
+
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+{% endblock %}

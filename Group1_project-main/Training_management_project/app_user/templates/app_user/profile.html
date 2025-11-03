@@ -1,0 +1,42 @@
+{% extends "general_APP/general_home.html" %}
+
+{% block title %}
+    profile
+{% endblock %}
+
+{% block content %}
+    <div>
+        <h1>Profile</h1>
+        <form action = {% url 'profile' %} method = 'post'>
+            {% csrf_token %}
+            {{ form.non_field_error }}
+            <div class = 'form-field'>
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors}}
+            </div>
+            <div class = 'form-field'>
+                {{ form.first_name.label_tag }}
+                {{ form.first_name }}
+                {{ form.first_name.errors}}
+            </div>
+            <div class = 'form-field'>
+                {{ form.last_name.label_tag }}
+                {{ form.last_name }}
+                {{ form.last_name.errors}}
+            </div>
+            <div class = 'form-field'>
+                {{ ex_form.student_ID.label_tag }}
+                {{ ex_form.student_ID }}
+                {{ ex_form.student_ID.errors}}
+            </div>
+            <p>
+                <button>submit</button>
+            </p>
+            <p><a href = {% url "password_change" %}> change password </a></p>
+        </form>
+    </div>
+    <div>
+        {% include "app_user/components/history.html" %}
+    </div>
+{% endblock %}

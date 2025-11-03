@@ -1,0 +1,22 @@
+{% extends "general_APP/general_home.html" %}
+
+{% block title %}
+    login
+{% endblock %}
+
+{% block content %}
+    <div>
+        <h3>login</h3>
+        <form action = {% url 'login' %} method = 'post'>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <p><button>login</button></p>
+
+            <p>
+                <a href = '{% url "password_reset" %}'> forget password<a>
+            </p>
+            
+        </form>
+    </div>
+    
+{% endblock %}
